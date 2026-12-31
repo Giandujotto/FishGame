@@ -348,7 +348,7 @@ La simulazione suppone un giocatore che pesca senza pause, non perde pesci, pass
 
 ### 11.3 Tecnica
 
-- **Motore [da confermare]:** Godot 4 stabile, con GDScript.
+- **Motore:** Unity 6.7 LTS con C# e grafica URP. L'acqua stilizzata si realizza con uno shader proprio, perché il sistema d'acqua di Unity esiste solo in HDRP.
 - **Piattaforma:** Windows 10 e 11 a 64 bit.
 - **Prestazioni:** 60 fps a 1920×1080 su GTX 1050 Ti con 16 GB di RAM.
 - **Dati separati dal codice:** specie, zone, barche, metodi, attrezzatura, sale e statistiche stanno in file di dati. Aggiungere una tappa non deve richiedere modifiche alla logica di economia ed esperienza.
@@ -358,11 +358,14 @@ La simulazione suppone un giocatore che pesca senza pause, non perde pesci, pass
 
 ```text
 FishGame/
-  data/      specie, zone, barche, metodi, attrezzatura, sale, statistiche
-  scenes/    barche, acquario, interfaccia
-  scripts/   economia, esperienza, metodi di pesca, acquario, salvataggio
-  assets/    materiali, suoni
-  tests/     test di economia, esperienza e salvataggio
+  Assets/
+    Data/      specie, zone, barche, metodi, attrezzatura, sale, statistiche
+    Scenes/    barche, acquario, interfaccia
+    Scripts/   economia, esperienza, metodi di pesca, acquario, salvataggio
+    Art/       modelli, materiali, suoni
+    Tests/     test di economia, esperienza e salvataggio
+  Packages/          pacchetti Unity usati
+  ProjectSettings/   impostazioni del progetto
 ```
 
 ## 12. Lavori e criteri di accettazione della fase 1
@@ -384,7 +387,6 @@ La fase 1 è riuscita se chi la prova capisce il ciclo senza spiegazioni, si sen
 
 | Decisione | Proposta | Quando serve |
 |---|---|---|
-| Motore | Godot 4: gratuito, leggero, con scene in formato testo | Prima del lavoro 1 |
 | Stile grafico | Low-poly morbido, colori pastello | Prima del lavoro 1 |
 | Fonte dei soldi | Vendita dei doppioni in fase 1, richieste degli abitanti in fase 2 | Prima del lavoro 3 |
 | Metodi delle tappe 4 e 5 | Pesca d'altura e batiscafo | Fasi 2 e 3 |
